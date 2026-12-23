@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   DndContext,
   DragOverlay,
@@ -42,6 +42,8 @@ function KanbanBoard({ date, todos, onOpenDetail }) {
   const { reorderDay } = useTodos()
   const [dragColumns, setDragColumns] = useState(null)
   const [activeId, setActiveId] = useState(null)
+  const [lockedHeight, setLockedHeight] = useState(null)
+  const boardRef = useRef(null)
 
   const columns = dragColumns ?? buildColumns(todos)
   const todoById = Object.fromEntries(todos.map((todo) => [todo.id, todo]))
@@ -57,6 +59,7 @@ function KanbanBoard({ date, todos, onOpenDetail }) {
 
   function handleDragStart({ active }) {
     setActiveId(active.id)
+    setLockedHeight(boardRef.current?.offsetHeight ?? null)
     setDragColumns(buildColumns(todos))
   }
 
@@ -91,6 +94,7 @@ function KanbanBoard({ date, todos, onOpenDetail }) {
     const current = dragColumns
     setActiveId(null)
     setDragColumns(null)
+    setLockedHeight(null)
 
     if (!over || !current) return
 
@@ -110,6 +114,7 @@ function KanbanBoard({ date, todos, onOpenDetail }) {
   function handleDragCancel() {
     setActiveId(null)
     setDragColumns(null)
+    setLockedHeight(null)
   }
 
   const titleOf = (id) => todoById[id]?.title ?? ''
@@ -144,7 +149,11 @@ function KanbanBoard({ date, todos, onOpenDetail }) {
       onDragCancel={handleDragCancel}
       accessibility={accessibility}
     >
-      <div className="kanban">
+      <div
+        ref={boardRef}
+        className="kanban"
+        style={lockedHeight ? { minHeight: lockedHeight } : undefined}
+      >
         {STATUS_ORDER.map((status) => (
           <KanbanColumn
             key={status}

@@ -7,7 +7,7 @@ import AddTodoForm from './AddTodoForm.jsx'
 import TodoListItem from './TodoListItem.jsx'
 
 function DayModal({ date, onClose }) {
-  const { todos } = useTodos()
+  const { todos, loading } = useTodos()
   const todosOfDay = getTodosByDate(todos, date)
 
   return (
@@ -15,7 +15,7 @@ function DayModal({ date, onClose }) {
       <AddTodoForm date={date} />
 
       {todosOfDay.length === 0 ? (
-        <p className="empty-text">이 날은 할 일이 없어요</p>
+        <p className="empty-text">{loading ? '불러오는 중…' : '이 날은 할 일이 없어요'}</p>
       ) : (
         <ul className="todo-list">
           {todosOfDay.map((todo) => (

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { useTodos } from '../context/todos.js'
 import { addDays, formatKoreanDate, monthOfDate, parseDateString } from '../utils/dateUtils.js'
@@ -12,10 +12,15 @@ import './DayPage.css'
 
 function DayPage() {
   const { date } = useParams()
-  const { todos } = useTodos()
+  const { todos, loading, showRange } = useTodos()
   const [detailId, setDetailId] = useState(null)
+  const isValidDate = parseDateString(date) !== null
 
-  if (parseDateString(date) === null) {
+  useEffect(() => {
+    if (isValidDate) showRange(date, date)
+  }, [date, isValidDate, showRange])
+
+  if (!isValidDate) {
     return <Navigate to="/" replace state={{ notice: '잘못된 날짜입니다' }} />
   }
 
@@ -48,7 +53,7 @@ function DayPage() {
         <section className="card">
           <h2>할 일 목록 (전체 {todosOfDay.length}개)</h2>
           {todosOfDay.length === 0 ? (
-            <p className="empty-text">아직 할 일이 없어요</p>
+            <p className="empty-text">{loading ? '불러오는 중…' : '아직 할 일이 없어요'}</p>
           ) : (
             <ul className="todo-list">
               {todosOfDay.map((todo) => (

@@ -237,3 +237,25 @@ legend {
 .tabular {
   font-variant-numeric: tabular-nums;
 }
+
+.page-loading {
+  margin: 0;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--color-ink-soft);
+}
+
+.loading-text {
+  min-height: 1.6em;
+  margin: -12px 0 8px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--color-ink-soft);
+}
+
+.slow-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--color-ink-soft);
+}

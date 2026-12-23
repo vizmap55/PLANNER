@@ -6,8 +6,10 @@ from app import models
 from app.config import settings
 from app.database import create_db_and_tables, engine
 from app.models import Priority, Status, Todo, User
+from app.security import hash_password
 
 SAMPLE_EMAIL = "a@test.com"
+SAMPLE_PASSWORD = "password123"
 
 SAMPLE_TODOS = [
     ("2026-12-01", "병원 예약", None, "10:00", None, "normal", "done", "todo", 0, "2026-11-28T09:00:00+09:00"),
@@ -62,7 +64,7 @@ def main():
     create_db_and_tables()
 
     with Session(engine) as session:
-        user = User(email=SAMPLE_EMAIL, hashed_password="not-hashed-yet")
+        user = User(email=SAMPLE_EMAIL, hashed_password=hash_password(SAMPLE_PASSWORD))
         session.add(user)
         session.commit()
         session.refresh(user)
@@ -75,7 +77,7 @@ def main():
         todo_count = session.exec(select(func.count()).select_from(Todo)).one()
 
     print("DB를 새로 만들고 예시 데이터를 넣었습니다.")
-    print(f"- users: {user_count}명 ({SAMPLE_EMAIL})")
+    print(f"- users: {user_count}명 ({SAMPLE_EMAIL} / {SAMPLE_PASSWORD})")
     print(f"- todos: {todo_count}개")
 
 

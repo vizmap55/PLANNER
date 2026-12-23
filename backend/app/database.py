@@ -1,4 +1,7 @@
-from sqlmodel import create_engine
+from typing import Annotated
+
+from fastapi import Depends
+from sqlmodel import Session, create_engine
 
 from app import models
 from app.config import settings
@@ -7,8 +10,16 @@ connect_args = {}
 if settings.database_url.startswith("sqlite"):
     connect_args = {"check_same_thread": False}
 
-engine = create_engine(settings.database_url, connect_args=connect_args)
+engine = create_engine(settings.database_url, connect_args=connect_args, pool_pre_ping=True)
 
 
 def create_db_and_tables():
     models.SQLModel.metadata.create_all(engine)
+
+
+def get_session():
+    with Session(engine) as session:
+        yield session
+
+
+SessionDep = Annotated[Session, Depends(get_session)]

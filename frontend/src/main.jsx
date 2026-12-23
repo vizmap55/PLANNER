@@ -4,15 +4,12 @@ import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App.jsx'
 import AuthProvider from './context/AuthProvider.jsx'
-import TodosProvider from './context/TodosProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <TodosProvider>
-          <App />
-        </TodosProvider>
+        <App />
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,

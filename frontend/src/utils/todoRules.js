@@ -25,27 +25,6 @@ function compactColumn(todos, date, status) {
   )
 }
 
-export function addTodo(todos, date, title) {
-  const maxId = todos.reduce((max, todo) => Math.max(max, todo.id), 0)
-  const now = nowString()
-
-  const newTodo = {
-    id: maxId + 1,
-    date,
-    title,
-    memo: null,
-    start_time: null,
-    end_time: null,
-    priority: 'normal',
-    status: 'todo',
-    previous_status: null,
-    position: columnSize(todos, date, 'todo'),
-    created_at: now,
-    updated_at: now,
-  }
-  return [...todos, newTodo]
-}
-
 function changeStatus(todos, id, newStatus) {
   const target = todos.find((todo) => todo.id === id)
   if (!target || target.status === newStatus) return todos

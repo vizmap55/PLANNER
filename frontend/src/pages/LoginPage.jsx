@@ -2,19 +2,23 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../context/auth.js'
 import { isValidEmail } from '../utils/validation.js'
+import SlowHint from '../components/SlowHint.jsx'
 import './AuthPage.css'
 
 function LoginPage() {
   const navigate = useNavigate()
-  const { login } = useAuth()
+  const { login, notice } = useAuth()
   const location = useLocation()
   const fromSignup = location.state
 
   const [email, setEmail] = useState(fromSignup?.email ?? '')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  function handleSubmit(event) {
+  const shownNotice = fromSignup?.notice ?? notice
+
+  async function handleSubmit(event) {
     event.preventDefault()
 
     if (email === '' || password === '') {
@@ -26,13 +30,16 @@ function LoginPage() {
       return
     }
 
-    const loginError = login(email, password)
+    setSubmitting(true)
+    setError('')
+    const loginError = await login(email, password)
+    setSubmitting(false)
     if (loginError) {
       setError(loginError)
       return
     }
 
-    navigate('/')
+    navigate('/', { replace: true })
   }
 
   return (
@@ -44,9 +51,9 @@ function LoginPage() {
       <section className="card auth-card">
         <h1>로그인</h1>
 
-        {fromSignup?.notice && (
+        {shownNotice && (
           <p className="notice" role="status">
-            {fromSignup.notice}
+            {shownNotice}
           </p>
         )}
 
@@ -79,9 +86,10 @@ function LoginPage() {
             </p>
           )}
 
-          <button type="submit" className="btn-primary auth-submit">
-            로그인
+          <button type="submit" className="btn-primary auth-submit" disabled={submitting}>
+            {submitting ? '로그인 중…' : '로그인'}
           </button>
+          {submitting && <SlowHint />}
         </form>
 
         <p className="auth-switch">
@@ -89,7 +97,9 @@ function LoginPage() {
         </p>
       </section>
 
-      <p className="auth-hint text-soft">연습용 계정: a@test.com / password123</p>
+      {import.meta.env.DEV && (
+        <p className="auth-hint text-soft">연습용 계정: a@test.com / password123</p>
+      )}
     </main>
   )
 }

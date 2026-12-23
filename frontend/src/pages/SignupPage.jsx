@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../context/auth.js'
 import { isValidEmail } from '../utils/validation.js'
+import SlowHint from '../components/SlowHint.jsx'
 import './AuthPage.css'
 
 function SignupPage() {
@@ -12,8 +13,9 @@ function SignupPage() {
   const [password, setPassword] = useState('')
   const [passwordConfirm, setPasswordConfirm] = useState('')
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
 
     if (email === '' || password === '' || passwordConfirm === '') {
@@ -33,7 +35,10 @@ function SignupPage() {
       return
     }
 
-    const signupError = signup(email, password)
+    setSubmitting(true)
+    setError('')
+    const signupError = await signup(email, password)
+    setSubmitting(false)
     if (signupError) {
       setError(signupError)
       return
@@ -93,9 +98,10 @@ function SignupPage() {
             </p>
           )}
 
-          <button type="submit" className="btn-primary auth-submit">
-            가입하기
+          <button type="submit" className="btn-primary auth-submit" disabled={submitting}>
+            {submitting ? '가입하는 중…' : '가입하기'}
           </button>
+          {submitting && <SlowHint />}
         </form>
 
         <p className="auth-switch">

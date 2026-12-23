@@ -16,10 +16,20 @@
 
 ```
 to_do_list/
-├── frontend/   # React 앱 (화면)
-├── backend/    # FastAPI 서버 (API + DB)
-└── README.md   # 지금 보고 있는 파일
+├── frontend/
+├── backend/
+├── docs/
+├── render.yaml
+└── README.md
 ```
+
+| 폴더 / 파일 | 설명 |
+|---|---|
+| `frontend/` | React 앱 (화면) |
+| `backend/` | FastAPI 서버 (API + DB) |
+| `docs/` | 기획서, 설계서, 배포 안내서 |
+| `render.yaml` | Render 배포 설정 |
+| `README.md` | 지금 보고 있는 파일 |
 
 ## 진행 상황
 

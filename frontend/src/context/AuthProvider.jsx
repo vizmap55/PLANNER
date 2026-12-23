@@ -1,37 +1,97 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { AuthContext } from './auth.js'
-import { MOCK_USER } from '../data/mockUser.js'
+import { apiRequest } from '../utils/api.js'
 
-const STORAGE_KEY = 'planner-user'
+const TOKEN_KEY = 'planner-token'
 
 function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => localStorage.getItem(STORAGE_KEY))
-  const [accounts, setAccounts] = useState([MOCK_USER])
+  const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY))
+  const [user, setUser] = useState(null)
+  const [checking, setChecking] = useState(() => localStorage.getItem(TOKEN_KEY) !== null)
+  const [notice, setNotice] = useState(null)
 
-  function login(email, password) {
-    const found = accounts.find((account) => account.email === email && account.password === password)
-    if (!found) {
-      return '이메일 또는 비밀번호가 올바르지 않습니다'
+  const signOut = useCallback((message) => {
+    localStorage.removeItem(TOKEN_KEY)
+    setToken(null)
+    setUser(null)
+    setNotice(message)
+  }, [])
+
+  useEffect(() => {
+    const savedToken = localStorage.getItem(TOKEN_KEY)
+    if (!savedToken) return
+
+    let ignore = false
+    apiRequest('/api/auth/me', { token: savedToken })
+      .then((me) => {
+        if (!ignore) setUser(me)
+      })
+      .catch((error) => {
+        if (ignore) return
+        if (error.status === 401) {
+          signOut('로그인이 만료되었습니다. 다시 로그인해 주세요.')
+        } else {
+          setNotice(error.message)
+        }
+      })
+      .finally(() => {
+        if (!ignore) setChecking(false)
+      })
+
+    return () => {
+      ignore = true
     }
-    localStorage.setItem(STORAGE_KEY, email)
-    setUser(email)
-    return null
+  }, [signOut])
+
+  async function login(email, password) {
+    try {
+      const { access_token } = await apiRequest('/api/auth/login', {
+        method: 'POST',
+        body: { email, password },
+      })
+      const me = await apiRequest('/api/auth/me', { token: access_token })
+      localStorage.setItem(TOKEN_KEY, access_token)
+      setToken(access_token)
+      setUser(me)
+      setNotice(null)
+      return null
+    } catch (error) {
+      return error.message
+    }
   }
 
-  function signup(email, password) {
-    if (accounts.some((account) => account.email === email)) {
-      return '이미 가입된 이메일입니다'
+  async function signup(email, password) {
+    try {
+      await apiRequest('/api/auth/signup', { method: 'POST', body: { email, password } })
+      return null
+    } catch (error) {
+      return error.message
     }
-    setAccounts((prev) => [...prev, { email, password }])
-    return null
   }
 
   function logout() {
-    localStorage.removeItem(STORAGE_KEY)
-    setUser(null)
+    signOut(null)
   }
 
-  return <AuthContext value={{ user, login, signup, logout }}>{children}</AuthContext>
+  const request = useCallback(
+    async (path, options) => {
+      try {
+        return await apiRequest(path, { ...options, token })
+      } catch (error) {
+        if (error.status === 401) {
+          signOut('로그인이 만료되었습니다. 다시 로그인해 주세요.')
+        }
+        throw error
+      }
+    },
+    [token, signOut],
+  )
+
+  return (
+    <AuthContext value={{ user, checking, notice, login, signup, logout, request }}>
+      {children}
+    </AuthContext>
+  )
 }
 
 export default AuthProvider
