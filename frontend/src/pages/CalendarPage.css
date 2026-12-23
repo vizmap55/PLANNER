@@ -1,0 +1,127 @@
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.calendar-nav button {
+  min-width: 40px;
+  white-space: nowrap;
+}
+
+.calendar-title {
+  min-width: 7.5em;
+  margin: 0;
+  text-align: center;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--color-ink-soft);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: var(--color-sheet);
+  border-top: 1px solid var(--color-line);
+  border-left: 1px solid var(--color-line);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+}
+
+.calendar-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  min-height: 108px;
+  padding: 6px 8px;
+  font-size: 13px;
+  text-align: left;
+  background: var(--color-sheet);
+  border: none;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+}
+
+.calendar-cell:hover {
+  background: #f7f9fc;
+}
+
+.calendar-cell:focus-visible {
+  outline-offset: -3px;
+}
+
+.calendar-cell.is-empty {
+  background: var(--color-paper);
+}
+
+.calendar-date {
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.calendar-date .highlight {
+  padding: 0 2px;
+  font-weight: 700;
+}
+
+.is-sunday {
+  color: var(--color-red-pen);
+}
+
+.is-saturday {
+  color: var(--color-pen);
+}
+
+.calendar-preview {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.calendar-more {
+  color: var(--color-ink-soft);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .calendar-page {
+    padding: 16px 8px;
+  }
+
+  .calendar-nav {
+    gap: 8px;
+  }
+
+  .calendar-title {
+    min-width: 0;
+    font-size: 22px;
+  }
+
+  .calendar-cell {
+    min-height: 76px;
+    padding: 4px;
+    font-size: 11px;
+  }
+
+  .calendar-date {
+    font-size: 12px;
+  }
+
+  .calendar-more {
+    font-size: 11px;
+  }
+}

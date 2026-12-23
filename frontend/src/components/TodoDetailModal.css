@@ -1,0 +1,75 @@
+.detail-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-field > label,
+.detail-field > legend {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.detail-field > legend {
+  margin-bottom: 6px;
+}
+
+.detail-field select {
+  align-self: flex-start;
+  min-width: 10rem;
+}
+
+.detail-field textarea {
+  resize: vertical;
+}
+
+.detail-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-hint {
+  font-size: 13px;
+  color: var(--color-ink-soft);
+}
+
+.detail-counter {
+  align-self: flex-end;
+}
+
+.detail-options {
+  display: flex;
+  gap: 20px;
+}
+
+.detail-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.detail-option input {
+  margin: 0;
+  accent-color: var(--color-pen);
+}
+
+.detail-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.detail-actions-right {
+  display: flex;
+  gap: 8px;
+}

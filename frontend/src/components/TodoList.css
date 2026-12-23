@@ -1,0 +1,140 @@
+.add-form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-form-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-pen);
+  cursor: pointer;
+}
+
+.todo-item-time {
+  flex: none;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+
+.todo-item-full .todo-item-time {
+  width: 6.5rem;
+}
+
+.todo-item-compact .todo-item-time {
+  width: 3rem;
+}
+
+.todo-item-title,
+.todo-item-edit {
+  flex: 1;
+  min-width: 8rem;
+}
+
+.todo-item-title {
+  overflow-wrap: anywhere;
+}
+
+.todo-item-edit {
+  padding: 4px 8px;
+}
+
+.todo-item-priority {
+  width: 2.5rem;
+  font-size: 14px;
+}
+
+.todo-item-status {
+  font-size: 14px;
+}
+
+.todo-item-full .todo-item-status {
+  width: 3.5rem;
+  text-align: right;
+}
+
+.todo-item-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.todo-item-error {
+  flex-basis: 100%;
+  margin: 0;
+  padding-left: 30px;
+}
+
+@media (max-width: 600px) {
+  .todo-item-full {
+    display: grid;
+    grid-template-columns: 18px auto auto 1fr auto;
+    column-gap: 10px;
+  }
+
+  .todo-item-full > input[type='checkbox'] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .todo-item-full .todo-item-title,
+  .todo-item-full .todo-item-edit {
+    grid-column: 2 / 5;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .todo-item-full .todo-item-actions {
+    grid-column: 5;
+    grid-row: 1;
+  }
+
+  .todo-item-full .todo-item-time,
+  .todo-item-full .todo-item-priority,
+  .todo-item-full .todo-item-status {
+    grid-row: 2;
+    width: auto;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .todo-item-full .todo-item-time {
+    grid-column: 2;
+  }
+
+  .todo-item-full .todo-item-priority {
+    grid-column: 3;
+  }
+
+  .todo-item-full .todo-item-status {
+    grid-column: 4;
+  }
+
+  .todo-item-full .todo-item-error {
+    grid-column: 2 / -1;
+    padding-left: 0;
+  }
+}
